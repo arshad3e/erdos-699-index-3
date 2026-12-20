@@ -1,5 +1,9 @@
 # Erdős Problem #699, index 3: no counterexample up to 10^24
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25439464.svg)](https://doi.org/10.5281/zenodo.25439464)
+
+Cite as: Arshad Shaik, *Erdős Problem #699, index 3: no counterexample up to 10^24 (with a Lean 4 proof of the reduction)*, Zenodo, 2026, https://doi.org/10.5281/zenodo.25439464
+
 **Result.** For i = 3 the Erdős–Szekeres conjecture (Erdős Problem [#699](https://www.erdosproblems.com/699)) holds for every n ≤ 10^24. In the same note we also prove:
 
 - the full conjecture (all i) for n ≤ 10^9;
