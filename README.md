@@ -26,6 +26,8 @@ Example: n = 28, i = 5, j = 14. Then gcd(C(28,5), C(28,14)) = 2³·3³·5, and t
 | van Doorn and Rocca, using ChatGPT 5.6 (claim, pending review) | Every counterexample has i = 3, or lies in a finite, unspecified set with 4 ≤ i ≤ 1475 | Jul 2026 |
 | Plasma AI | i = 3 checked for all n ≤ 10^19 | Oct 2026 |
 | Erdős 699 research project (zpx320) | i = 3 checked for all n ≤ 2^64 ≈ 1.8·10^19, plus an astronomically large but explicit bound from OpenAI's effective abc theorem | 13 Dec 2026 |
+| Paul J. Lee (Lean, [Zenodo 10.5281/zenodo.25396614](https://doi.org/10.5281/zenodo.25396614)) | Lean proof that every counterexample has n ≤ j²; for i = 3, (n−2)(n−1)² < 18 j²(j−1)², a bound in terms of j that complements the 2-adic shape below | 18 Dec 2026 |
+| Zining Li ([Zenodo 10.5281/zenodo.25365175](https://doi.org/10.5281/zenodo.25365175)) | All i checked for n ≤ 2·10^10 | 18 Dec 2026 |
 | **This repository** | **i = 3 checked for all n ≤ 10^24**, about 54,000 times further | Dec 2026 |
 
 If the van Doorn–Rocca reduction is correct, i = 3 is the case that matters most. That is the case this work pushes forward.
