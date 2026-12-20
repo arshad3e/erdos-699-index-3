@@ -1,0 +1,20 @@
+COUNTEREXAMPLE n=10 i=3 j=5 (no prime > 3 divides gcd)
+COUNTEREXAMPLE n=16 i=2 j=6 (no prime > 2 divides gcd)
+COUNTEREXAMPLE n=28 i=3 j=14 (no prime > 3 divides gcd)
+COUNTEREXAMPLE n=28 i=5 j=14 (no prime > 5 divides gcd)
+COUNTEREXAMPLE n=244 i=3 j=122 (no prime > 3 divides gcd)
+COUNTEREXAMPLE n=512 i=2 j=147 (no prime > 2 divides gcd)
+COUNTEREXAMPLE n=2048 i=2 j=713 (no prime > 2 divides gcd)
+COUNTEREXAMPLE n=2188 i=3 j=1094 (no prime > 3 divides gcd)
+COUNTEREXAMPLE n=1594324 i=3 j=797162 (no prime > 3 divides gcd)
+progress n=10000000 counterexamples=9
+progress n=20000000 counterexamples=9
+progress n=30000000 counterexamples=9
+progress n=40000000 counterexamples=9
+progress n=50000000 counterexamples=9
+progress n=60000000 counterexamples=9
+progress n=70000000 counterexamples=9
+progress n=80000000 counterexamples=9
+progress n=90000000 counterexamples=9
+progress n=100000000 counterexamples=9
+DONE NMAX=100000000 strict=1 counterexamples=9 (n,i) cases examined=1449077555

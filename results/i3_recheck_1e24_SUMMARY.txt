@@ -1,0 +1,5 @@
+CHECKED rows=895858 lucas_tested=0 counterexamples=0 min=16 max=999997996235794793103360
+CHECKED rows=895858 lucas_tested=0 counterexamples=0 min=32 max=999999149157299399950336
+CHECKED rows=895857 lucas_tested=0 counterexamples=0 min=48 max=999995690392785579409408
+CHECKED rows=895857 lucas_tested=0 counterexamples=0 min=64 max=999996843314290186256384
+DONE

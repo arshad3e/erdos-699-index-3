@@ -1,0 +1,1 @@
+SELFTEST n<=4000 mismatches=0 strict(p>=5) exceptions found=4 first=[(10, 5), (28, 14), (244, 122), (2188, 1094)]

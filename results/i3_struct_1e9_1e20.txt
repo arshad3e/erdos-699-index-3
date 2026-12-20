@@ -1,0 +1,8 @@
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=0/8 n-tested=41148 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=1/8 n-tested=41148 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=2/8 n-tested=41148 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=3/8 n-tested=41148 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=4/8 n-tested=41148 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=5/8 n-tested=41147 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=6/8 n-tested=41147 low-digit-survivors=0 overflow=0 counterexamples=0
+DONE NMIN=1000000000 NMAX=100000000000000000000 worker=7/8 n-tested=41147 low-digit-survivors=0 overflow=0 counterexamples=0

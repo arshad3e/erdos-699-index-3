@@ -1,0 +1,8 @@
+DONE A=100000001 B=212500000 strict=0 counterexamples=0 (n,i) cases examined=1786844124
+DONE A=212500001 B=325000000 strict=0 counterexamples=0 (n,i) cases examined=1847768036
+DONE A=325000001 B=437500000 strict=0 counterexamples=0 (n,i) cases examined=1886509756
+DONE A=437500001 B=550000000 strict=0 counterexamples=0 (n,i) cases examined=1915278196
+DONE A=550000001 B=662500000 strict=0 counterexamples=0 (n,i) cases examined=1938316128
+DONE A=662500001 B=775000000 strict=0 counterexamples=0 (n,i) cases examined=1956878880
+DONE A=775000001 B=887500000 strict=0 counterexamples=0 (n,i) cases examined=1971191924
+DONE A=887500001 B=1000000000 strict=0 counterexamples=0 (n,i) cases examined=1986611760

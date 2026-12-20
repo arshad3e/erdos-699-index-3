@@ -1,0 +1,264 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Common prime factors of binomial coefficients: the case $i=3$ of a problem of Erd\H{o}s and Szekeres}
+\author{Arshad Shaik}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s and Szekeres conjectured that for all integers $1 \le i < j \le n/2$ there is a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i},\binom{n}{j}\bigr)$. We record elementary reductions which show that a counterexample $(n,i,j)$ requires the interval $(n-i,n]$ to contain no prime. More generally, it requires that no prime $p > j$ divides $\binom{n}{i}$. Combining this with Lucas' theorem gives a fast exhaustive search, and we verify the conjecture for all $n \le 10^9$. For the stronger variant asking for a prime $p > i$, we show that the nine known exceptions are the only ones with $n \le 10^8$. For $i = 3$ we reduce the problem, using only Lucas' theorem, to a search with at most one candidate $n$ for each pair $(R,k)$, where $R$ is the $\{2,3\}$-part of $n$. This proves the case $i=3$ for every $n$ whose $\{2,3\}$-part is at most $10^{11}$. We also show that in any counterexample with $i=3$ the $2$-part of $n$ is at least $0.877\,n^{3/4}$, and deduce that the case $i=3$ holds for all $n\le 10^{24}$. Finally, combining Bergman's products through Dixon's identity, we prove $\gcd\bigl(\binom ni,\binom nj\bigr)\gg_i n^{i/4}$, giving an explicit form of the orbit-polynomial method also used, independently, by van Doorn and Rocca.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $1 \le i \le n/2$, the theorem of Sylvester and Schur states that $\binom{n}{i}$ has a prime factor $p > i$. Erd\H{o}s and Szekeres~\cite{ErSz} asked for a common version for two binomial coefficients.
+
+\medskip
+\noindent\textbf{Conjecture (Erd\H{o}s--Szekeres).} \emph{For all integers $1 \le i < j \le n/2$ there is a prime $p \ge i$ with $p \mid \gcd\bigl(\binom{n}{i},\binom{n}{j}\bigr)$.}
+\medskip
+
+This is Problem~B31 in Guy's collection~\cite{Guy} and Problem~\#699 on the Erd\H{o}s problems website~\cite{EP699}. With $p > i$ in place of $p \ge i$ the statement fails. Erd\H{o}s and Szekeres noted the example $\gcd\bigl(\binom{28}{5},\binom{28}{14}\bigr) = 2^3\cdot 3^3\cdot 5$, and further exceptions with $i \in \{2,3\}$ are known~\cite{EP699}.
+
+\emph{Previous work.} According to~\cite{EP699}, the conjecture has been verified by computer for all $n \le 10^7$, and for $n = 2^k$ ($k \le 27$) and $n = 3^m+1$ ($m \le 17$). A proof for $j \le \tfrac{3}{2} i$ or $n = 2j$, due to Price with GPT-5.6, has been accepted by the site~\cite{EP699}. Van Doorn and Rocca claim (July 2026) that a counterexample must have $i=3$ or belong to a finite, non-explicit set with $4\le i\le 1475$~\cite{EP699}. This makes $i=3$ the central open case. For $i=3$, Plasma AI found a reduction of the same shape as our Proposition~\ref{prop:twopart}, namely $n=A\cdot 2^t$ with $A$ odd and $3A^3<2^t$. They found it earlier and independently, with a stronger constant, and excluded every $n\le 10^{19}$~\cite{EPAI}. The Erd\H{o}s~699 research project~\cite{Zpx} extended the search to $2^{64}$. Using OpenAI's effective $abc$ theorem~\cite{OAIabc}, it also proved an explicit, tower-type bound on every counterexample. Our search for $i=3$ (Theorem~\ref{thm:i3big}) reaches $10^{24}$.
+
+\emph{Results.} Section~\ref{sec:lemmas} collects elementary observations that confine where counterexamples can occur. They are simple and may well be known; we include proofs for completeness. Section~\ref{sec:alg} turns them into an exhaustive search. Section~\ref{sec:results} reports our main computational results.
+
+\begin{theorem}\label{thm:main}
+The Erd\H{o}s--Szekeres conjecture holds for all $n \le 10^9$.
+\end{theorem}
+
+\begin{theorem}\label{thm:strict}
+Every triple $(n,i,j)$ with $n \le 10^8$ and $1 \le i < j \le n/2$ such that no prime $p > i$ divides $\gcd\bigl(\binom{n}{i},\binom{n}{j}\bigr)$ is one of
+\[
+(10,3,5),\ (16,2,6),\ (28,3,14),\ (28,5,14),\ (244,3,122),\ (512,2,147),\ (2048,2,713),\ (2188,3,1094),\ (1594324,3,797162).
+\]
+\end{theorem}
+
+\section{Where counterexamples can occur}\label{sec:lemmas}
+
+Throughout, $1 \le i < j \le n/2$.
+
+\begin{lemma}\label{lem:above-j}
+If a prime $p > j$ divides $\binom{n}{i}$, then $p$ divides $\binom{n}{j}$. In particular $(n,i,j)$ satisfies both the conjecture and its strict variant.
+\end{lemma}
+
+\begin{proof}
+We use the identity $\binom{n}{i}\binom{n-i}{j-i} = \binom{n}{j}\binom{j}{i}$. Since $p \mid \binom{n}{i}$, $p$ divides $\binom{n}{j}\binom{j}{i}$. Every prime factor of $\binom{j}{i}$ is at most $j < p$, so $p \nmid \binom{j}{i}$ and therefore $p \mid \binom{n}{j}$. Finally $p > j > i$.
+\end{proof}
+
+\begin{corollary}[Prime-gap reduction]\label{cor:gap}
+If $(n-i, n]$ contains a prime, then $(n,i,j)$ satisfies the conjecture and its strict variant for every admissible $j$. Consequently, in any counterexample, $n$ is composite and $i \le n - P(n)$, where $P(n)$ denotes the largest prime not exceeding $n$.
+\end{corollary}
+
+\begin{proof}
+Let $p$ be a prime with $n - i < p \le n$. Since $i < j \le n/2$, we have $p > n - i \ge n/2 \ge j$. As $p$ divides the numerator $n(n-1)\cdots(n-i+1)$ of $\binom{n}{i}$ but not $i!$ (because $p > i$), we get $p \mid \binom{n}{i}$. Lemma~\ref{lem:above-j} applies.
+\end{proof}
+
+\begin{remark}
+By the theorem of Baker, Harman and Pintz~\cite{BHP}, the interval $(x - x^{0.525}, x]$ contains a prime for all sufficiently large $x$. Hence for all sufficiently large $n$, a counterexample must have $i < n^{0.525}$.
+\end{remark}
+
+\begin{lemma}[The case $i = 1$]\label{lem:i1}
+For $1 < j < n$ we have $\gcd\bigl(n,\binom{n}{j}\bigr) > 1$, so the conjecture holds when $i = 1$.
+\end{lemma}
+
+\begin{proof}
+From $j\binom{n}{j} = n\binom{n-1}{j-1}$ it follows that $n/\gcd(n,j)$ divides $\binom{n}{j}$, and $n/\gcd(n,j) > 1$ because $j < n$.
+\end{proof}
+
+For $p > i$, the prime $p$ divides $\binom{n}{i}$ exactly when it divides one of $n-i+1,\dots,n$, because $p \nmid i!$. Divisibility of $\binom{n}{j}$ by $p$ is governed by Lucas' theorem~\cite{Lucas}: $p \nmid \binom{n}{j}$ if and only if each base-$p$ digit of $j$ is at most the corresponding digit of $n$.
+
+\section{The search algorithm}\label{sec:alg}
+
+By Corollary~\ref{cor:gap}, it suffices for each composite $n$ to consider $1 \le i \le \min\bigl(n - P(n),\, n/2 - 1\bigr)$. For such $(n,i)$, let $\mathcal{P}$ be the set of primes $p > i$ dividing some integer in $(n-i,n]$. In the non-strict version, also include $p = i$ when $i$ is prime and $i \mid \binom{n}{i}$. A triple $(n,i,j)$ is a counterexample exactly when no $p \in \mathcal{P}$ divides $\binom{n}{j}$.
+
+Choose $q \in \mathcal{P}$ whose \emph{Lucas set} $L_q = \{\, j : q \nmid \binom{n}{j} \,\}$ is smallest. Its size is $\prod_k (d_k + 1)$, where the $d_k$ are the base-$q$ digits of $n$. Any $j \notin L_q$ is not a counterexample, because $q \mid \binom{n}{j}$. So we enumerate $j \in L_q \cap (i, n/2]$ digit by digit, and test each such $j$ against the remaining primes of $\mathcal{P}$ using Lucas' theorem. The sets $\mathcal{P}$ are maintained incrementally as $i$ grows, from a smallest-prime-factor table up to $n$.
+
+If $q$ is a large prime factor of some $m \in (n-i,n]$, then $n \equiv n - m \pmod q$ with $0 \le n - m < i$. Hence every $j \in L_q$ lies within distance $< i$ above a multiple of $q$, and $L_q$ is very small. This is what makes the search fast.
+
+\emph{Validation.} We validated the implementation in three ways. (i) For all $n \le 300$, in both versions, its output agrees exactly with a direct computation of $\gcd\bigl(\binom{n}{i},\binom{n}{j}\bigr)$ and its prime factors, using exact big-integer arithmetic in independently written code. (ii) For $n \le 2\cdot 10^6$, it reproduces exactly the nine strict-version exceptions recorded in~\cite{EP699}. (iii) It reports zero non-strict counterexamples for $n \le 10^7$, in agreement with the previously reported verification.
+
+\section{Results}\label{sec:results}
+
+Running the search with $n \le 10^8$ examined $1{,}449{,}077{,}555$ pairs $(n,i)$ with $(n-i,n]$ prime-free. In the non-strict version no counterexample occurs, which proves Theorem~\ref{thm:main}. In the strict version exactly the nine triples of Theorem~\ref{thm:strict} occur, which proves that theorem. Each run took a few hours on a 2017 laptop (Intel Core i5, single thread). A segmented version of the same program, whose output agrees exactly with the original on $n\le 2\cdot10^6$ (also when the range is split), then covered $10^8<n\le10^9$ in contiguous ranges on 8 cores: $15{,}289{,}398{,}804$ further pairs $(n,i)$, with no counterexample.
+
+\section{The case $i = 3$}\label{sec:i3}
+
+For $i=3$ we can go far beyond $10^8$. For an integer $x \ge 1$ let $x^{\ast}$ denote $x$ with all prime factors $2$ and $3$ removed. Suppose $(n,3,j)$ is a counterexample. We may assume $j \ge 5$: for $j = 4$ the identity $\binom{n}{3}(n-3) = 4\binom{n}{4}$ shows that every odd prime factor of $\binom{n}{3}$ (one exists by the Sylvester--Schur theorem) divides $\binom{n}{4}$. The case $n = 2j$ is settled~\cite{EP699}, so we may assume $j < n/2$; then $n \ge 11$. Every prime $p \ge 5$ dividing $n(n-1)(n-2)$ divides $\binom{n}{3}$, so by assumption $p \nmid \binom{n}{j}$; the same holds for $p = 3$ whenever $3 \mid \binom{n}{3}$, which by Lucas' theorem happens exactly when $n \bmod 9 \in \{0,1,2\}$.
+
+\begin{lemma}[Low digits]\label{lem:low}
+Let $p$ be a prime with $p \ge 5$, or $p = 3$ and $3 \mid \binom{n}{3}$. If $p^e \,\|\, n - s$ with $s \in \{0,1,2\}$, $e \ge 1$, then $j \bmod p^e \le s$.
+\end{lemma}
+
+\begin{proof}
+The lowest $e$ base-$p$ digits of $n$ are $s,0,\dots,0$. Since $p \nmid \binom{n}{j}$, Lucas' theorem forces the corresponding digits of $j$ to be at most these.
+\end{proof}
+
+Write $n = Rw$ with $R = 2^a3^b$ and $\gcd(w,6) = 1$. Applying Lemma~\ref{lem:low} with $s = 0$ to every prime power $p^e \,\|\, w$ gives $w \mid j$, say $j = kw$ with $1 \le k < R/2$. If $b \ge 2$ then $n \bmod 9 = 0$, and Lemma~\ref{lem:low} with $p = 3$ gives $3^b \mid k$.
+
+\begin{lemma}\label{lem:4n}
+$4 \mid n$.
+\end{lemma}
+
+\begin{proof}
+If $n$ is odd and $3 \nmid n$ then $R = 1$ and there is no $k$. If $n$ is odd and $3 \mid n$, then $R = 3^b$; for $b \ge 2$ we get $3^b \mid k < 3^b/2$, impossible, and for $b = 1$ we have $k = 1$, $j = w = n/3$, and $n-2$ is coprime to $6$. Lemma~\ref{lem:low} with $s = 2$ shows that $n-2$ divides $j(j-1)(j-2)$ in such a way that each prime power of $n-2$ divides one of the three factors; reducing modulo $n-2$, where $w \equiv 2/3$, gives $n - 2 \mid 2(2-3)(2-6) = 8$, so $n \le 10$. If $2 \,\|\, n$ then $R = 2\cdot 3^b$; $b = 0$ leaves no $k$, $b \ge 2$ gives $3^b \mid k < 3^b$, and for $b = 1$ we get $k \in \{1,2\}$ and, as $n - 1$ is coprime to $6$, $n - 1 \mid k(6-k) \in \{5, 8\}$ by the same argument with $s = 1$; so $n \le 9$.
+\end{proof}
+
+From now on $a \ge 2$. Since $Rw \equiv s$ modulo every prime power of $(n-s)^{\ast}$, we have $j \equiv ks/R$ there. Lemma~\ref{lem:low} therefore gives
+\begin{equation}\label{eq:div}
+(n-1)^{\ast} \mid k(R-k), \qquad (n-2)^{\ast} \mid 2k(R-2k)(R-k).
+\end{equation}
+
+\begin{lemma}\label{lem:X}
+$n - 1 \mid X k(R-k)$, where $X = 3$ if $3 \,\|\, n-1$ and $X = 1$ otherwise. If $X = 3$ then $b = 0$.
+\end{lemma}
+
+\begin{proof}
+Since $n$ is even and $\gcd(R, n-1) = 1$, $n-1$ is odd and $R$ is invertible modulo $n-1$. If $3 \nmid n-1$ this is \eqref{eq:div}. If $3^c \,\|\, n-1$ with $c \ge 2$ then $n \equiv 1 \pmod 9$, so Lemma~\ref{lem:low} applies to $p = 3$ and gives $3^c \mid j(j-1)$, whence $n - 1 \mid j(j-1)$ and, reducing as before, $n - 1 \mid k(R-k)$. If $3 \,\|\, n-1$, then \eqref{eq:div} gives $(n-1)/3 \mid k(R-k)$, and $3 \nmid n$.
+\end{proof}
+
+If $R = 4$ then $k = 1$, and Lemma~\ref{lem:X} gives $n - 1 \mid 3X \le 9$, so $n \le 10$. Hence $R \ge 8$ from now on.
+
+\begin{lemma}[Parametrization]\label{lem:param}
+Let $R \ge 8$, $X \in \{1,3\}$ and $1 \le k < R/2$. Then $Rw - 1 \mid Xk(R-k)$ for an integer $w \ge 1$ if and only if $e := Xk^2 \bmod R$ is nonzero, $e$ divides $Xk - m$ where $m = (Xk^2 - e)/R$, and $w = (Xk - m)/e$. In particular each $(R,k,X)$ determines at most one $n$.
+\end{lemma}
+
+\begin{proof}
+If $Xk(R-k) = e'(Rw-1)$ then $1 \le e' \le 3R^2/(4(R-1)) < R$. Reducing modulo $R$ gives $e' \equiv Xk^2$, so $e' = e \neq 0$. Substituting $Xk^2 = mR + e$ yields $Xk - m = ew$. The steps reverse.
+\end{proof}
+
+\begin{lemma}[Size]\label{lem:size}
+$(n-1)(n-2) \le R^3/\sqrt{3}$; in particular $n < 0.761\, R^{3/2} + 2$.
+\end{lemma}
+
+\begin{proof}
+Let $e = Xk(R-k)/(n-1)$, an integer by Lemma~\ref{lem:X}, and $\sigma = R - 2k$. Since $4 \mid n$ we have $n - 2 = 2D$ with $D$ odd. Modulo $D$ we have $n - 1 \equiv 1$, so $Xk(R-k)(R-2k) \equiv e\sigma$. If $3 \nmid n-2$, or $9 \mid n-2$ (then Lemma~\ref{lem:low} applies to $p=3$ with $s = 2$), we get $D \mid e\sigma$ from \eqref{eq:div} (note $\gcd(X, D) = 1$, since $X = 3$ forces $3 \nmid n-2$); if $3 \,\|\, n-2$ we get $D/3 \mid e\sigma$, and then $X = 1$. Hence $n - 2 \le 6e\sigma$ when $X=1$ and $n-2 \le 2e\sigma$ when $X = 3$. Finally $e\sigma \le X \max_{0 \le k \le R/2} k(R-k)(R-2k)/(n-1) = XR^3/(6\sqrt{3}\,(n-1))$.
+\end{proof}
+
+\emph{Search.} For each $R = 2^a3^b \le R_{\max}$ with $a \ge 2$ and each admissible $k$ (multiples of $3^b$ when $b \ge 2$) and $X$, Lemma~\ref{lem:param} produces the unique candidate $w$ in constant time. We keep it if $\gcd(w,6) = 1$ and the second condition of \eqref{eq:div} holds, and then test the full counterexample condition. We validated the enumeration (not the lemmas) against direct brute force over all $n \le 4\cdot 10^5$, with the $3^b$-step and the $(n-2)^{\ast}$ filter switched off so that the comparison is not vacuous: 282 of 282 pairs found, none extra. An independent referee check additionally compared the program with a divisor-based enumeration for $R \le 3\cdot 10^4$ under all four filter settings, and with the raw conditions of Lemma~\ref{lem:low} for $n \le 4\cdot 10^5$; all agreed.
+
+\begin{theorem}\label{thm:i3}
+There is no counterexample with $i = 3$ whose $\{2,3\}$-part $R$ satisfies $R \le R_{\max} = 10^{11}$. In particular the conjecture holds for $i = 3$ and all $n \le 10^{11}$.
+\end{theorem}
+
+\begin{proof}
+For $R_{\max} = 10^{11}$ the search ran over all $404$ admissible $R$ and $2.01\cdot 10^{11}$ pairs $(k,X)$; $5{,}188$ of them give an integral $w$, and none survives the remaining filters ($\gcd(w,6)=1$, $j \ge 5$ and \eqref{eq:div}), so the full test was never needed. The runs took about two hours on one core of a 2017 laptop. The second statement follows because $R \le n$.
+\end{proof}
+
+\begin{remark}
+The conditions above imply $2k(R-k)(R-2k) = \mu(n-1)(n-2)$ with $n = Rw$ and $3\mu$ a positive integer and $R$ a $\{2,3\}$-unit, so excluding all large $R$ appears to require $S$-unit techniques with the unbounded parameters $(\mu, w)$. A heuristic count suggests the expected number of solutions with $R > 10^{11}$ is far below $10^{-6}$.
+\end{remark}
+
+\section{A Dixon-type lower bound for the gcd, and finiteness for each large $i$}\label{sec:dixon}
+
+For $x$ and $r\ge 0$ write $(x)_r=x(x-1)\cdots(x-r+1)$. Fix $1\le i<j\le N/2$, put $g=\gcd\bigl(\binom Ni,\binom Nj\bigr)$, $L=\operatorname{lcm}\bigl(\binom Ni,\binom Nj\bigr)$, and, following Bergman~\cite{Bergman}, for $0\le h\le i$
+\[
+Q_h=\binom Ni\binom ih\binom{N-i}{j-i+h}=\binom Nj\binom j{i-h}\binom{N-j}h .
+\]
+Both expressions count the pairs $(I,J)$ of an $i$-set and a $j$-set with $|I\setminus J|=h$, so $Q_h$ is a common multiple of $\binom Ni$ and $\binom Nj$, and $L\mid Q_h$ for every $h$. Bergman combined $Q_0,Q_1,Q_2$ and obtained $g\gg 2^i N^{1/2}$. Combining all of them through Dixon's identity gives much more.
+
+\begin{theorem}\label{thm:dixon}
+Let $1\le i<j\le N/2$ and $g=\gcd\bigl(\binom Ni,\binom Nj\bigr)$.
+\begin{enumerate}
+\item If $i=2r$, then $\binom Ni^2$ divides $g^2\,\frac{(2r)!}{r!}\,(j)_r\,(N-j)_r\,(N-r)_r$.
+\item If $i=2r+1$, then $\binom Ni^2$ divides $g^2\,\frac{(2r)!}{r!}\,j^2\,(j-1)_r\,(N-j)_r\,(N-1-r)_r$.
+\end{enumerate}
+In particular $g\ge c_i\,N^{i/4}$ for even $i$ and $g\ge c_i\,N^{(i-1)/4}$ for odd $i$, with $c_i>0$ depending only on $i$.
+\end{theorem}
+
+\begin{proof}
+Let $i=2r$, $x=j$, $y=N-j$. Since $Q_hQ_{i-h}=\binom Nj^2\,\frac{(x)_h(x)_{i-h}(y)_h(y)_{i-h}}{h!^2(i-h)!^2}$, the integer
+\[
+E=\sum_{h=0}^{i}(-1)^h\, i!\,h!\,(i-h)!\;Q_hQ_{i-h}
+\]
+satisfies $E=\binom Nj^2\, S$ with $S=\sum_{h}(-1)^h\binom ih (x)_h(x)_{i-h}(y)_h(y)_{i-h}$. Put $h=r+k$. Using $(x)_{r+k}(x)_{r-k}=x!^2\binom{2x-2r}{x-r+k}/(2x-2r)!$, and likewise for $y$, we get
+\[
+S=(-1)^r\frac{x!^2y!^2}{(2x-2r)!(2y-2r)!}\sum_k(-1)^k\binom{2r}{r+k}\binom{2x-2r}{x-r+k}\binom{2y-2r}{y-r+k}.
+\]
+By Dixon's identity $\sum_k(-1)^k\binom{2a}{a+k}\binom{2b}{b+k}\binom{2c}{c+k}=\frac{(a+b+c)!\,(2a)!(2b)!(2c)!}{(a+b)!(b+c)!(c+a)!\,a!\,b!\,c!}$ with $a=r$, $b=x-r$, $c=y-r$, this simplifies to
+\[
+S=(-1)^r\frac{(2r)!}{r!}\,(x)_r\,(y)_r\,(x+y-r)_r .
+\]
+This holds for integers $x,y\ge r$ and hence as a polynomial identity. Since $L^2$ divides every $Q_hQ_{i-h}$, it divides $E\neq0$. Writing $L=\binom Ni\binom Nj/g$ gives part~(1).
+
+For $i=2r+1$, pair $Q_h$ with $Q_{2r-h}$ and use $(x)_{2r+1-h}(x)_{h+1}=x^2(x-1)_{2r-h}(x-1)_h$. The same computation with $x-1$ in place of $x$ gives part~(2). The bounds on $g$ follow from $\binom Ni\ge (N-i)^i/i!$, $(j)_r(N-j)_r\le (N/2)^{2r}$ and $(N-r)_r\le N^r$.
+\end{proof}
+
+We verified both divisibilities directly for all $699{,}008$ triples $(N,i,j)$ with $N<260$. An exhaustive search over integer combinations of the products $Q_hQ_{h'}$ shows that the exponent $i/4$ is the best this method gives for $i\le 12$; $m$-fold products do not improve it. For $i=3$, a $4$-fold combination gives $g^4\ge \tfrac{16}{27}(N-1)^3$.
+
+\begin{corollary}\label{cor:finite}
+For every $i\ge 122$, Erd\H{o}s Problem~\#699 has only finitely many counterexamples $(n,i,j)$, over all $j$, and all of them satisfy $n\le N_0(i)$. Here $N_0(i)$ is explicit, e.g.\ $N_0(122)\approx10^{489}$, $N_0(1000)\approx 10^{38}$, and $N_0(i)=i^{5+o(1)}$.
+\end{corollary}
+
+\begin{proof}
+In a counterexample no prime $p\ge i$ divides $g$. So $g$ divides $\prod_{q<i}q^{v_q(\binom ni)}$, which is at most $n^{\pi(i-1)}$ because $q^{v_q(\binom ni)}\le n$ by Kummer's theorem. Theorem~\ref{thm:dixon} gives $g\ge c_in^{i/4}$ (resp.\ $c_in^{(i-1)/4}$). Now $i/4>\pi(i-1)$ for every even $i\ge122$ and $(i-1)/4>\pi(i-1)$ for every odd $i\ge 123$, which bounds $n$. \end{proof}
+
+\begin{remark}[Prior and parallel work]
+Bergman~\cite{Bergman} suggested that a suitable combination of $Q_0Q_4$, $Q_1Q_3$ and $Q_2^2$ might improve his bound for $i\ge4$; Theorem~\ref{thm:dixon} carries this out for all $i$, in closed form, via Dixon's identity. In July 2026 W.~van Doorn and S.~Rocca posted a proof claim for \#699 on the Erd\H{o}s problems site~\cite{EP699}. Its tail argument uses the same principle (an orbit-polynomial lower bound for the gcd against Kummer's bound), followed by explicit prime-gap estimates. They claim that a counterexample can occur only for $i=3$, or for finitely many triples with $4\le i\le 1475$. Corollaries~\ref{cor:finite} and~\ref{cor:cramer} were found independently and are weaker than that claim; we include them only for the explicit Dixon form. The case $i=3$, which is the subject of Section~\ref{sec:i3}, is exactly the case their claim leaves open.
+\end{remark}
+
+\begin{corollary}\label{cor:cramer}
+Suppose there is $\varepsilon>0$ such that, for all large $X$, every gap between consecutive primes below $X$ is less than $X^{1/6-\varepsilon}$, as Cram\'er's conjecture predicts. Then Erd\H{o}s Problem~\#699 holds for all sufficiently large $i$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:gap} a counterexample needs $(n-i,n]$ to be prime-free, so there is a prime gap of length at least $i$ below $n\le N_0(i)=i^{5+o(1)}$. The hypothesis rules this out for large $i$.
+\end{proof}
+
+\subsection*{Back to $i=3$: the size of the $2$-part}
+For $i=3$ the pair products only give $g\gg N^{1/2}$, but fourfold products do better. Write $Q_h=\binom Nj P_h$ with $P_h=\binom{j}{3-h}\binom{N-j}{h}$. A direct expansion shows that
+\begin{align*}
+&-54P_0^2P_1P_3+36P_0^2P_2^2+54P_0^2P_2P_3-27P_0^2P_3^2-6P_0P_1^2P_2\\
+&\quad-27P_0P_1^2P_3+9P_0P_1P_2P_3-4P_0P_2^3+P_1^3P_2+2P_1^3P_3
+=\frac{j^2(N-j)^2(j-1)(N-j-1)(N-2)^2(N-1)}{12}.
+\end{align*}
+Since $L^4$ divides every product of four of the $Q_h$, the argument of Theorem~\ref{thm:dixon} gives $g^4\ge \binom N3^4\big/\tfrac{j^2(N-j)^2(j-1)(N-j-1)(N-2)^2(N-1)}{12}\ge\tfrac{16}{27}(N-1)^3$ for $4\le j\le N/2$. An exhaustive search over $m$-fold products for $m\le 8$ shows that $3/4$ is the best exponent obtainable in this way.
+
+\begin{proposition}\label{prop:twopart}
+If $(n,3,j)$ is a counterexample, then $2^{v_2(n)}\ge 0.877\,(n-1)^{3/4}$. Equivalently, the odd part of $n$ is at most about $1.14\,n^{1/4}$.
+\end{proposition}
+
+\begin{proof}
+No odd prime divides $g$ (an odd prime $p\ge 3$ dividing $g$ would settle $(n,3,j)$), so $g$ is a power of $2$ dividing $2^{v_2\binom n3}$. By Lemma~\ref{lem:4n}, $4\mid n$, hence $v_2(n-2)=1$ and $v_2\binom n3=v_2(n)$. Now apply $g\ge (16/27)^{1/4}(n-1)^{3/4}$.
+\end{proof}
+
+\begin{theorem}\label{thm:i3big}
+The conjecture holds for $i=3$ and all $n\le 10^{24}$.
+\end{theorem}
+
+\begin{proof}
+For $n\le10^9$ this follows from the computation of Section~\ref{sec:results}. By Proposition~\ref{prop:twopart}, a counterexample with $10^9<n\le10^{24}$ has the form $n=2^au$ with $u$ odd and $2^a\ge 0.877(n-1)^{3/4}$; we used the slightly weaker $0.87$, which leaves $3{,}295{,}445$ values of $n$. For each, we factored $n-1$ and $n-2$ and used the Chinese remainder theorem to list every $j\in[5,n/2)$ satisfying the conclusion of Lemma~\ref{lem:low} for all prime powers of $n$, $n-1$, $n-2$. Partial residues that are already at least $n/2$ are discarded, since later steps only add nonnegative multiples of the modulus. No $j$ survived. As a check, with the $n-2$ conditions removed the candidate sets agree exactly with direct enumeration for all $n\le 2500$, and the full procedure finds nothing for any $n\le 3\cdot10^4$.
+
+\emph{Independent re-check.} A second program was written separately, with its own factoring code in $128$-bit Montgomery arithmetic. Every factorization it produced was re-verified by multiplying the factors back together, and every factor by a deterministic Miller--Rabin test with the first $13$ prime bases, which is valid below $3.3\cdot10^{24}$~\cite{SW}. The program enumerated the larger set of all $n=A\cdot2^t\le10^{24}$ with $A$ odd, $t\ge2$ and $2^t\ge\frac45(n-1)^{3/4}$: there are $3{,}583{,}430$ such values. This set also contains every $n$ allowed by the reduction of~\cite{EPAI}. For each $n$, the Chinese remainder theorem lists every $j\in[4,n/2]$ allowed by the prime powers of $n-1$, and every such $j$ passing the remaining congruences gets the \emph{full} Lucas test against every prime $p\ge3$ dividing $\binom n3$. No counterexample was found. The program agrees exactly with a direct computation of $\gcd\bigl(\binom n3,\binom nj\bigr)$ for every $n\le4000$, both for $p\ge3$ and for the strict variant $p\ge5$; for the latter it reproduces the exceptions $(10,5)$, $(28,14)$, $(244,122)$ and $(2188,1094)$. Without any reduction, it also finds no counterexample for any $n\le10^6$.
+\end{proof}
+
+\section*{Acknowledgements}
+The search programs and the first draft of this note were developed with the assistance of an AI system (Claude, Anthropic). The author has checked the arguments and the computations and takes responsibility for the content. Source code, result logs and reproduction instructions: \url{https://github.com/arshad3e/erdos-699-index-3}.
+
+\begin{thebibliography}{9}
+\bibitem{BHP} R.~C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes, II}, Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+\bibitem{Bergman} G.~M. Bergman, \emph{On common divisors of multinomial coefficients}, arXiv:0806.0607.
+\bibitem{EP699} T.~F. Bloom, \emph{Erd\H{o}s Problems}, Problem \#699, \url{https://www.erdosproblems.com/699}, accessed December 2026.
+\bibitem{ErSz} P. Erd\H{o}s and G. Szekeres, \emph{Some number theoretic problems on binomial coefficients}, Austral. Math. Soc. Gaz. \textbf{5} (1978), 97--99.
+\bibitem{Guy} R.~K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B31.
+\bibitem{EPAI} Plasma AI, \emph{Erd\H{o}s Problem 699: cutoff and cubic case}, research note and claim of 19 October 2026, \url{https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic}.
+\bibitem{OAIabc} OpenAI, \emph{The abc conjecture}, preprint, 11 December 2026, \url{https://github.com/openai/math}.
+\bibitem{SW} J. Sorenson and J. Webster, \emph{Strong pseudoprimes to twelve prime bases}, Math. Comp. \textbf{86} (2017), 985--1003.
+\bibitem{Zpx} Erd\H{o}s 699 research project, \emph{Quantitative bounds and finiteness results for Erd\H{o}s Problem \#699}, v0.1, 13 December 2026, \url{https://github.com/zpx320/erdos-699}.
+\bibitem{Lucas} \'E. Lucas, \emph{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques}, Amer. J. Math. \textbf{1} (1878), 184--240, 289--321.
+\end{thebibliography}
+
+\end{document}

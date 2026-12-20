@@ -1,0 +1,4 @@
+*.o
+factor128
+out/
+__pycache__/

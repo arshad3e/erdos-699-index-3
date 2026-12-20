@@ -1,0 +1,1 @@
+DONE RMIN=8 RMAX=10000000000 R-values=333 k-steps=25079241018 integral-w=3538 candidates=0

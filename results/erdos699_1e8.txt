@@ -1,0 +1,11 @@
+progress n=10000000 counterexamples=0
+progress n=20000000 counterexamples=0
+progress n=30000000 counterexamples=0
+progress n=40000000 counterexamples=0
+progress n=50000000 counterexamples=0
+progress n=60000000 counterexamples=0
+progress n=70000000 counterexamples=0
+progress n=80000000 counterexamples=0
+progress n=90000000 counterexamples=0
+progress n=100000000 counterexamples=0
+DONE NMAX=100000000 strict=0 counterexamples=0 (n,i) cases examined=1449077555
