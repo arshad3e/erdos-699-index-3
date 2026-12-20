@@ -1,0 +1,37 @@
+out3/shard_0_0.log:rows 544804
+out3/shard_0_0.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=8 max=999994537471280972562432
+out3/shard_0_1.log:rows 544804
+out3/shard_0_1.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=16 max=999995690392785579409408
+out3/shard_0_2.log:rows 544804
+out3/shard_0_2.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=32 max=999996843314290186256384
+out3/shard_0_3.log:rows 544804
+out3/shard_0_3.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=48 max=999997996235794793103360
+out3/shard_0_4.log:rows 544804
+out3/shard_0_4.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=64 max=999999149157299399950336
+out3/shard_0_5.log:rows 544803
+out3/shard_0_5.log:CHECKED3 rows=544803 lucas_tested=0 counterexamples=0 min=96 max=999993384549776365715456
+out3/shard_1_0.log:rows 544804
+out3/shard_1_0.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=9 max=999994537471280972562433
+out3/shard_1_1.log:rows 544804
+out3/shard_1_1.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=17 max=999995690392785579409409
+out3/shard_1_2.log:rows 544804
+out3/shard_1_2.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=33 max=999996843314290186256385
+out3/shard_1_3.log:rows 544804
+out3/shard_1_3.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=49 max=999997996235794793103361
+out3/shard_1_4.log:rows 544804
+out3/shard_1_4.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=65 max=999999149157299399950337
+out3/shard_1_5.log:rows 544803
+out3/shard_1_5.log:CHECKED3 rows=544803 lucas_tested=0 counterexamples=0 min=97 max=999993384549776365715457
+out3/shard_2_0.log:rows 544804
+out3/shard_2_0.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=10 max=999995690392785579409410
+out3/shard_2_1.log:rows 544804
+out3/shard_2_1.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=18 max=999996843314290186256386
+out3/shard_2_2.log:rows 544804
+out3/shard_2_2.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=34 max=999997996235794793103362
+out3/shard_2_3.log:rows 544804
+out3/shard_2_3.log:CHECKED3 rows=544804 lucas_tested=0 counterexamples=0 min=66 max=999999149157299399950338
+out3/shard_2_4.log:rows 544803
+out3/shard_2_4.log:CHECKED3 rows=544803 lucas_tested=0 counterexamples=0 min=98 max=999993384549776365715458
+out3/shard_2_5.log:rows 544803
+out3/shard_2_5.log:CHECKED3 rows=544803 lucas_tested=0 counterexamples=0 min=130 max=999994537471280972562434
+DONE

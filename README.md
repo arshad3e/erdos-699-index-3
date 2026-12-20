@@ -8,6 +8,8 @@
 
 Paper: [`paper/erdos699.pdf`](paper/erdos699.pdf) (Arshad Shaik, December 2026).
 
+**The key reduction is machine-checked in Lean 4** (see [Lean verification](#lean-verification)).
+
 This is a **partial result**. Problem #699 remains open.
 
 ## The problem in plain words
@@ -40,11 +42,25 @@ If the van Doorn–Rocca reduction is correct, i = 3 is the case that matters mo
 | Program | Method | Rows | Counterexamples | Log |
 |---|---|---|---|---|
 | `code/index3/i3_struct.py` (original, Nov 2026) | sympy factoring, CRT on low digits | 3.3 M (for 10^9 < n ≤ 10^24) | 0 | `results/i3_struct_*.txt` |
+| `code/recheck/run3.sh` (Lean families, Dec 2026) | Same verified factoring. The rows are exactly those allowed by the Lean theorem `Erdos699.shape` (2^e divides n, n−1 or n−2). | 9,806,468 | 0 | `results/i3_lean_rows_1e24_SUMMARY.txt` |
 | `code/recheck/` (re-check, Dec 2026) | Own 128-bit Montgomery factoring. Each factorisation is re-verified by multiplying back and by deterministic 13-base Miller–Rabin (Sorenson–Webster, valid below 3.3·10^24). It uses a looser constant 4/5, so it checks more rows. | 3,583,430 | 0 | `results/i3_recheck_1e24_SUMMARY.txt` |
 
 Validation of the re-check:
 - It agrees exactly with direct computation of gcd(C(n,3), C(n,j)) for every n ≤ 4000. This holds both for primes p ≥ 3 and for the strict variant p ≥ 5, where it finds the known exceptions (10,5), (28,14), (244,122) and (2188,1094) (`results/selftest.log`).
 - With no reduction at all, it finds nothing for any n ≤ 10^6 (`results/allrows.log`).
+
+## Lean verification
+
+[`lean/Erdos699/Shape.lean`](lean/Erdos699/Shape.lean) proves two theorems in Lean 4 with Mathlib v4.37.1. There is no `sorry`, no `native_decide`, and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+- `Erdos699.gcd_bound`: for 4 ≤ j ≤ N/2, `16·(N−1)^3 ≤ 27·gcd(C(N,3), C(N,j))^4`. It is proved from Bergman's products and an explicit fourfold combination.
+- `Erdos699.shape`: if no prime p ≥ 3 divides both C(N,3) and C(N,j), then some 2^e with `16·(N−1)^3 ≤ 27·2^(4e)` divides N, N−1 or N−2.
+
+So any index-3 counterexample lies in one of three explicit families of rows. `code/recheck/run3.sh` checks every row of all three families up to 10^24: 9,806,468 rows, no counterexample ([`results/i3_lean_rows_1e24_SUMMARY.txt`](results/i3_lean_rows_1e24_SUMMARY.txt)). The reduction is therefore machine-checked. The finite row check is done by the program above, whose every factorisation is re-verified. Certifying the row check in Lean is the next step.
+
+```sh
+cd lean && lake exe cache get && lake build      # checks Shape.lean
+```
 
 ## Reproduce
 
@@ -57,7 +73,7 @@ python3 verify_i3.py selftest 4000       # brute force vs the method
 
 ## Caveats
 
-- The 10^24 computation relies on the shape lemma (Proposition 18). Its proof is short and also appears in the paper. A Lean formalization is in progress.
+- The shape lemma is proved in Lean (`Erdos699.shape`). The finite check of the 9.8 M rows is by computer, with every factorisation independently re-verified, and is not yet a Lean certificate.
 - This is a finite verification. It does not prove the i = 3 case.
 
 ## AI disclosure

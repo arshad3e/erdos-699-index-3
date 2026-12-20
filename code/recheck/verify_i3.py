@@ -71,30 +71,34 @@ def candidates(n, F1, F2, FA, min_p=3):
             v[p] = v.get(p, 0) + e
     S = sorted(p for p, e in v.items() if p >= min_p and e > (1 if p == 3 else 0))
     Sset = set(S)
-    mods = [p ** F1[p] for p in F1 if p in Sset]
-    M1 = reduce(lambda a, b: a * b, mods, 1)
-    idem = [(M1 // q) * pow(M1 // q, -1, q) % M1 for q in mods]
-    quick = [p ** F2[p] for p in F2 if p in Sset] + [p ** FA[p] for p in FA if p in Sset]
-    lowA = {p ** FA[p] for p in FA if p in Sset}
+    # Low-digit constraints from Lucas: p^e || n - s  forces  j mod p^e in {0..s}.
+    cons = []
+    for F, s in ((FA, 0), (F1, 1), (F2, 2)):
+        for p in F:
+            if p in Sset:
+                cons.append((p ** F[p], s))
+    cons.sort(key=lambda c: (c[1] + 1) / c[0])     # most restrictive first
     half = n // 2
+    # CRT over a prefix of constraints until the modulus exceeds n/2 (then j is the residue itself)
+    res, M, used = [0], 1, 0
+    while used < len(cons) and M <= half:
+        q, s = cons[used]
+        inv = pow(M, -1, q)
+        new = []
+        for r in res:
+            for a in range(s + 1):
+                x = r + M * ((a - r) * inv % q)    # x = r mod M, x = a mod q, 0 <= x < M*q
+                if M * q > half and x > half:
+                    continue
+                new.append(x)
+        res, M, used = new, M * q, used + 1
+    rest = cons[used:]
     out, tested = [], 0
-    k = len(mods)
-    r = 0
-    for g in range(1 << k):                        # Gray code over residue choices {0,1}^k
-        if g:
-            bit = (g & -g).bit_length() - 1
-            if (g ^ (g >> 1)) >> bit & 1:
-                r = (r + idem[bit]) % M1
-            else:
-                r = (r - idem[bit]) % M1
-        for j in range(r, half + 1, M1):
+    for r in res:
+        for j in range(r, half + 1, M):
             if j < 4:
                 continue
-            ok = True
-            for q in quick:
-                if j % q > (0 if q in lowA else 2):
-                    ok = False; break
-            if not ok:
+            if any(j % q > s for q, s in rest):
                 continue
             tested += 1
             if all(dominated(j, n, p) for p in S):
@@ -117,6 +121,25 @@ def gen_rows(lo, hi, shard, nshards):
                 rows.append(n)
             A += 2
     return sorted(rows)[shard::nshards]
+
+
+def gen_rows_lean(lo, hi, off, shard, nshards):
+    """Rows n = A*2^t + off (A odd, off in {0,1,2}) with 16(n-1)^3 <= 27*2^(4t): exactly the rows
+    allowed by the Lean theorem Erdos699.shape (any 2^e dividing n-off with e <= t is weaker)."""
+    rows = []
+    for t in range(0, 200):
+        p2 = 1 << t
+        if p2 + off > hi:
+            break
+        A = 1
+        while True:
+            n = A * p2 + off
+            if n > hi or 16 * (n - 1) ** 3 > 27 * p2 ** 4:
+                break
+            if n >= max(lo, 8):
+                rows.append(n)
+            A += 2
+    return sorted(set(rows))[shard::nshards]
 
 
 def parse_factors(path):
@@ -144,6 +167,24 @@ def main():
         rows = gen_rows(lo, hi, sh, ns)
         sys.stdout.write("".join("%d\n%d\n" % (n - 1, n - 2) for n in rows))
         sys.stderr.write("rows %d\n" % len(rows))
+    elif mode == "rows3":
+        lo, hi, off, sh, ns = int(float(sys.argv[2])), int(float(sys.argv[3])), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
+        rows = gen_rows_lean(lo, hi, off, sh, ns)
+        sys.stdout.write("".join("%d\n%d\n%d\n" % (n, n - 1, n - 2) for n in rows))
+        sys.stderr.write("rows %d\n" % len(rows))
+    elif mode == "check3":
+        rows = [int(x) for x in open(sys.argv[2])]
+        F = parse_factors(sys.argv[3])
+        tested = found = nrows = 0
+        for k in range(0, len(rows), 3):
+            n = rows[k]
+            js, te = candidates(n, F[n - 1], F[n - 2], F[n])
+            tested += te; nrows += 1
+            for j in js:
+                found += 1
+                print("COUNTEREXAMPLE n=%d j=%d" % (n, j), flush=True)
+        print("CHECKED3 rows=%d lucas_tested=%d counterexamples=%d min=%s max=%s"
+              % (nrows, tested, found, rows[0] if rows else '-', rows[-3] if rows else '-'))
     elif mode == "check":
         rows = [int(x) for x in open(sys.argv[2])]
         F = parse_factors(sys.argv[3])

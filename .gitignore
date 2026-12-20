@@ -1,4 +1,6 @@
 *.o
 factor128
 out/
+out3/
 __pycache__/
+lean/.lake/
