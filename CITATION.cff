@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem #699, index 3: no counterexample up to 10^24 (with a Lean 4 proof of the reduction)"
+authors:
+  - family-names: Shaik
+    given-names: Arshad
+version: 1.0.0
+date-released: 2026-12-19
+license: MIT
+repository-code: "https://github.com/arshad3e/erdos-699-index-3"
+keywords:
+  - Erdős problems
+  - binomial coefficients
+  - Lean 4
+  - computational number theory
+abstract: >-
+  For index i = 3, the Erdős–Szekeres conjecture (Erdős Problem #699) holds for every n ≤ 10^24.
+  It says C(n,3) and C(n,j) share a prime p ≥ 3 for all 4 ≤ j ≤ n/2.
+  A Lean 4 / Mathlib proof shows that any counterexample has 2^e dividing n, n−1 or n−2 with
+  16(n−1)^3 ≤ 27·2^(4e). All 9,806,468 such rows up to 10^24 were checked by exact Lucas-theorem
+  tests with independently verified factorizations, and none is a counterexample.

@@ -248,4 +248,11 @@ theorem shape (N j : ℕ) (hj : 4 ≤ j) (hjN : 2 * j ≤ N)
         · exact hge
     exact hce p hp hp3 (hpg.trans (Nat.gcd_dvd_left _ _)) (hpg.trans (Nat.gcd_dvd_right _ _))
 
+/-- `shape`, stated against the predicate of `erdos_699` in google-deepmind/formal-conjectures
+(`FormalConjectures/ErdosProblems/699.lean`) with `i = 3`. -/
+theorem erdos_699_three_shape (n j : ℕ) (hj : 3 < j) (hjn : j ≤ n / 2)
+    (hce : ¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 3) (Nat.choose n j)) :
+    ∃ e, (2 ^ e ∣ n ∨ 2 ^ e ∣ n - 1 ∨ 2 ^ e ∣ n - 2) ∧ 16 * (n - 1) ^ 3 ≤ 27 * (2 ^ e) ^ 4 := by
+  refine shape n j (by omega) (by omega) (fun p hp h3 h1 h2 => hce ⟨p, hp, h3, Nat.dvd_gcd h1 h2⟩)
+
 end Erdos699
