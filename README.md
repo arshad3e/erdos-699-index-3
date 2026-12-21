@@ -14,6 +14,8 @@ Paper: [`paper/erdos699.pdf`](paper/erdos699.pdf) (Arshad Shaik, December 2026).
 
 **The key reduction is machine-checked in Lean 4** (see [Lean verification](#lean-verification)).
 
+**Update (20 Dec 2026): extended to n ≤ 3.3·10^24.** All 13,370,396 rows allowed by the Lean theorem up to 3.3·10^24 were checked, and none is a counterexample ([`results/i3_lean_rows_3p3e24_SUMMARY.txt`](results/i3_lean_rows_3p3e24_SUMMARY.txt)). This is the limit of the deterministic Miller–Rabin guarantee we use.
+
 This is a **partial result**. Problem #699 remains open.
 
 ## The problem in plain words
